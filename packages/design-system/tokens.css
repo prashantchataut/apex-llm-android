@@ -1,0 +1,118 @@
+/* ───────────────────────────────────────────────────────────
+   APEX design tokens — Warm Porcelain (light) / Soft Carbon (dark).
+   One quiet palette. No exposed grid lines, no crosshair markers, no hairline boxes:
+   depth comes from tint shifts (#fff over #F7F6F2, #161618 over #0D0D0F) and ultra-soft ambient shadow.
+   `.calm` (components/calm/calm.css) re-points these for the app; this file is the page-level fallback.
+   ─────────────────────────────────────────────────────────── */
+:root {
+  --glass-blur: blur(24px) saturate(160%);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --font-sans: "Inter", "Inter Tight", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root,
+[data-mode="light"] {
+  color-scheme: light;
+  --canvas: #f8f7f4;
+  --surface: #ffffff;
+  --surface-2: #efece6;
+  --ink-rgb: 28 28 30;
+  --inv-rgb: 255 255 255;
+  --ink-2-a: 0.74;
+  --ink-3-a: 0.58;
+  --accent: #3e7d69;
+  --accent-2: #6a63c9;
+  --hairline: transparent;
+  --hairline-strong: rgb(28 28 30 / 0.07);
+  --glass-bg: rgb(255 255 255 / 0.72);
+  --glass-dark-bg: rgb(255 255 255 / 0.7);
+  --card-hi: rgb(255 255 255 / 0.8);
+  --ok: #3f8f72;
+  --warn: #a8691b;
+  --bad: #c2415c;
+  --sel: rgb(62 125 105 / 0.22);
+  --shadow-soft: 0 10px 30px -10px rgb(0 0 0 / 0.05), 0 1px 2px rgb(0 0 0 / 0.025);
+}
+[data-mode="dark"] {
+  color-scheme: dark;
+  --canvas: #0d0d0f;
+  --surface: #161618;
+  --surface-2: #1e1e22;
+  --ink-rgb: 236 236 240;
+  --inv-rgb: 13 13 15;
+  --ink-3-a: 0.56;
+  --accent: #8fd3b6;
+  --accent-2: #a9a4f2;
+  --hairline-strong: rgb(255 255 255 / 0.07);
+  --glass-bg: rgb(255 255 255 / 0.07);
+  --glass-dark-bg: rgb(255 255 255 / 0.05);
+  --card-hi: rgb(255 255 255 / 0.06);
+  --ok: #6fd1a6;
+  --warn: #e0b36a;
+  --bad: #f08aa0;
+  --sel: rgb(143 211 182 / 0.28);
+  --shadow-soft: 0 14px 34px -12px rgb(0 0 0 / 0.6), 0 1px 2px rgb(0 0 0 / 0.4);
+}
+
+/* ── shared surfaces: borderless, tint + ambient shadow + specular top edge ── */
+.bento,
+.glass,
+.glass-dark,
+.mini-card {
+  border: 0;
+  box-shadow: inset 0 1px 0 var(--card-hi), var(--shadow-soft);
+}
+.bento {
+  background: var(--surface);
+  border-radius: 24px;
+}
+.glass {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+.glass-dark {
+  background: var(--glass-dark-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+.mini-card {
+  background: var(--surface);
+  color: rgb(var(--ink-rgb));
+  border-radius: 18px;
+}
+.icon-pill {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: var(--surface-2);
+}
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+.mono {
+  font-family: var(--font-mono);
+}
+
+/* Smooth palette cross-fade, only while the user is switching */
+.theme-switching,
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition:
+    background-color 380ms var(--ease-expo),
+    color 380ms var(--ease-expo),
+    fill 380ms var(--ease-expo),
+    stroke 380ms var(--ease-expo) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-switching,
+  .theme-switching *,
+  .theme-switching *::before,
+  .theme-switching *::after {
+    transition: none !important;
+  }
+}

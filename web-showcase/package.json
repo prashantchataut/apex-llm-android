@@ -1,0 +1,43 @@
+{
+  "name": "apex-web-showcase",
+  "private": true,
+  "version": "2.1.0",
+  "license": "SEE LICENSE IN ../LICENSE",
+  "author": "Prashant Chataut (https://github.com/prashantchataut)",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "build:app": "NEXT_PUBLIC_APEX_TARGET=tauri next build",
+    "typecheck": "tsc --noEmit",
+    "predev": "node scripts/vendor-assets.mjs",
+    "prebuild": "node scripts/vendor-assets.mjs",
+    "prebuild:app": "node scripts/vendor-assets.mjs",
+    "postbuild": "node scripts/postbuild.mjs",
+    "postbuild:app": "node scripts/postbuild.mjs"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.2",
+    "@tauri-apps/api": "^2.12.5",
+    "@wllama/wllama": "^4.0.0",
+    "framer-motion": "^14.14.0",
+    "katex": "^0.19.1",
+    "mermaid": "^11.17.2",
+    "next": "16.4.2",
+    "pdfjs-dist": "^4.10.38",
+    "pptxgenjs": "^3.12.0",
+    "qrcode": "^1.5.4",
+    "react": "19.2.6",
+    "react-dom": "19.2.6"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.1.17",
+    "@types/katex": "^0.16.8",
+    "@types/node": "22.19.15",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "postcss": "8.5.23",
+    "tailwindcss": "4.1.17",
+    "typescript": "5.9.3"
+  }
+}

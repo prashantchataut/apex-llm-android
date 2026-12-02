@@ -1,0 +1,19 @@
+# Apex LLM
+
+> Apex LLM is a free, private, on-device AI runner for Android. It runs quantized GGUF language models (Qwen 3, Gemma 3, LFM2, DeepSeek R1 distills, Llama 3.2) fully offline on the phone, reads and summarizes PDFs, generates real .pptx PowerPoint decks, previews generated web apps in a sandboxed Virtual Localhost, and supports voice input and read-aloud. The inference core is written in Rust. Cloud flagship models (Claude, GPT, Gemini, Grok, DeepSeek) are optional and use the user's own API key.
+
+Platform: Android 8.0+ (arm64-v8a, tested on Nothing OS and Android 15), plus a web studio in the browser.
+Source (source-available, PolyForm Strict 1.0.0, no redistribution, modification, commercial use or model training): https://github.com/prashantchataut/apex-llm-android
+
+## Install
+- [Website and web studio](https://prashantchataut.github.io/apex-llm-android/): landing page and browser app
+- [Download the latest APK](https://github.com/prashantchataut/apex-llm-android/releases/latest): signed arm64 release, in-app updater included
+- [Release notes](https://github.com/prashantchataut/apex-llm-android/releases): changelog per version
+
+## Documentation
+- [README](https://github.com/prashantchataut/apex-llm-android/blob/main/README.md): features, supported models, architecture overview
+- [ARCHITECTURE.md](https://github.com/prashantchataut/apex-llm-android/blob/main/ARCHITECTURE.md): Rust workspace (cortex-* crates), Tauri v2 Mobile shell, WebGPU/WASM runtime
+- [Full machine-readable summary](https://prashantchataut.github.io/apex-llm-android/llms-full.txt): capabilities, models, FAQ
+
+## Optional
+- [Source code](https://github.com/prashantchataut/apex-llm-android): Rust crates in crates/, web UI in web-showcase/, Android shell in app-ui/

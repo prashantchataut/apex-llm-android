@@ -1,0 +1,56 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+/* `dark:` follows the app/website appearance (class on <html> or data-cmode on the shell), not only the OS. */
+@custom-variant dark (&:where(.dark, .dark *, [data-cmode="dark"], [data-cmode="dark"] *));
+
+/*
+ * Semantic colour bridge. Tailwind's `white`/`black` are re-pointed at the
+ * active theme's ink / inverse so legacy `text-white/50`, `bg-white/10` and
+ * `bg-white text-black` buttons follow the palette in light and dark.
+ * Body copy uses ink-2 (>= 4.5:1), secondary copy ink-3 (>= 4.5:1).
+ */
+@theme {
+  --color-white: rgb(var(--ink-rgb));
+  --color-black: rgb(var(--inv-rgb));
+  --color-ink-2: rgb(var(--ink-rgb) / var(--ink-2-a));
+  --color-ink-3: rgb(var(--ink-rgb) / var(--ink-3-a));
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+}
+
+html,
+body {
+  background: var(--canvas);
+  color: rgb(var(--ink-rgb));
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: var(--sel);
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid color-mix(in oklab, var(--accent) 60%, transparent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; }
+}

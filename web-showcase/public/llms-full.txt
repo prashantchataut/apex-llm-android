@@ -1,0 +1,60 @@
+# Apex LLM (full reference)
+
+> Apex LLM is a free, private, on-device AI runner for Android with a browser studio. This file is a complete, citation-ready description of what it does, how it is built, which models it supports and how to install it.
+
+Website: https://prashantchataut.github.io/apex-llm-android/
+Source: https://github.com/prashantchataut/apex-llm-android
+Latest APK: https://github.com/prashantchataut/apex-llm-android/releases/latest
+Current version: 1.9.0 (direct download: https://github.com/prashantchataut/apex-llm-android/releases/download/v1.9.0/Apex-LLM-v1.9.0-arm64-release.apk)
+Author: Prashant Chataut (https://github.com/prashantchataut)
+
+## What Apex LLM is
+Apex LLM lets a person run large language models on their own Android phone with no account, no subscription and no internet connection after the model is downloaded. Prompts, chats, memory and documents stay on the device. It is an application, not a hosted service: the on-device path never sends prompts to a server.
+
+## Core capabilities
+- Offline inference of GGUF models through a Rust core (llama.cpp backend behind an Engine trait). In the browser, models run through a WebAssembly runtime (wllama) and the Transformers.js WebGPU path for speech.
+- Model hub: search Hugging Face for GGUF files, see a fit score for the current phone (fast, borderline, too heavy), resumable downloads with SHA-256 verification, import a .gguf from device storage.
+- Reasoning models: <think> blocks and reasoning tokens are routed into a collapsible Thinking Trace; the chat bubble shows only the final answer.
+- PDF and math studio: built-in PDF viewer (pdf.js), summarization and question answering over attached documents, KaTeX rendering of LaTeX math, Mermaid diagrams.
+- Presentation generator: asks a model for a deck and exports a real .pptx PowerPoint file (pptxgenjs) with a one-tap download card.
+- Virtual Localhost live preview: generated HTML/CSS/JS apps render in a sandboxed viewer that behaves like localhost:3000, with reload, phone and desktop frames, source view and downloads.
+- Voice: speech-to-text with on-device Whisper tiny or Moonshine Tiny (ONNX, INT8) and streaming dictation, plus Read Aloud text-to-speech with play, pause, stop, voice and speed controls.
+- GitHub integration: connect by username (public repos), personal access token (private repos) or device login; browse the repository file tree, read code and READMEs, attach files to the chat context.
+- Direct flagship models (optional, bring your own key): Claude 4 Opus, Claude 3 Opus, Claude 4 Sonnet, Claude 3.7 Sonnet, GPT-4.5, GPT-4.1, OpenAI o3, o4-mini, Gemini 2.5 Pro, Grok 3, DeepSeek R1, Qwen 3 235B and Llama 4 Maverick through the provider's own API or OpenRouter. Keys are stored only on the device and sent only to the provider they belong to.
+
+## Supported on-device models (GGUF)
+- Qwen 3: 0.6B, 1.7B, 4B, 8B (hybrid thinking)
+- Gemma 3: 1B IT and larger quantizations
+- LiquidAI LFM2: 350M, 1.2B
+- DeepSeek R1 distills: Qwen 1.5B and 7B
+- Llama 3.2: 1B and 3B Instruct; Llama 3.1 8B
+- Phi-4 mini, SmolLM2 (135M, 360M, 1.7B), Qwen 2.5, Hermes 3, Dolphin 3 and abliterated community variants
+- Quantizations: Q4_K_M, Q5_K_M, Q8_0 (the app recommends one per device)
+
+## Architecture
+- Rust workspace with cortex-* crates: cortex-hardware (device capability profile), cortex-hf-hub (Hugging Face search and downloads), cortex-inference (Engine trait, streaming think parser, GBNF grammars, chat templates), cortex-voice (transcription, VAD), cortex-server (Ollama- and OpenAI-compatible local endpoints), cortex-integrations (GitHub client, provider router).
+- Android shell: Tauri v2 Mobile, arm64-v8a only, 16 KB page-aligned native libraries for Android 15+.
+- UI: Next.js static export (React 19, Tailwind 4, Framer Motion) shared by the website and the APK.
+- Web runtime: WebAssembly (wllama) for GGUF in the browser; WebGPU for speech models where available.
+
+## Frequently asked questions
+Q: How to run local LLMs offline on Android?
+A: Install the Apex LLM APK, open Models, tap Get on a starter model such as SmolLM2 135M, Qwen 3 0.6B or Gemma 3 1B. After the one-time download, inference runs entirely on the phone with no internet.
+
+Q: What is the fastest local AI runner for Android?
+A: Apex LLM uses a native Rust core compiled for arm64-v8a with llama.cpp kernels. Small models such as Qwen 3 0.6B, LFM2 350M and SmolLM2 start in seconds and stream tokens in real time. Speed depends on model size, quantization and the phone's chipset.
+
+Q: Can I run GGUF models, PDF analysis, and presentations on my phone?
+A: Yes. Apex loads GGUF models from Hugging Face or local storage, analyzes PDFs, renders KaTeX math, exports real .pptx decks and previews web apps in a Virtual Localhost sandbox.
+
+Q: Is it private?
+A: On-device models never transmit prompts. Cloud models are optional and are only used when selected, with the user's own key.
+
+Q: Does the website have limits?
+A: The public web demo includes two complimentary cloud requests per visitor. On-device models in the browser and the installed Android app are not limited.
+
+## Install
+1. Open https://github.com/prashantchataut/apex-llm-android/releases/latest on the phone.
+2. Download Apex-LLM-v1.9.0-arm64-release.apk and open it. Allow "install unknown apps" for the browser if asked.
+3. Launch Apex LLM, open Models and download a starter model.
+Requirements: Android 8.0 or newer, arm64 device. Verified on the Nothing Phone line and Android 15.

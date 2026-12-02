@@ -1,0 +1,14 @@
+{
+  "version": "2.1.0",
+  "tag": "v2.1.0",
+  "apkUrl": "https://github.com/prashantchataut/apex-llm-android/releases/download/v2.1.0/Apex-LLM-v2.1.0-arm64-release.apk",
+  "releaseUrl": "https://github.com/prashantchataut/apex-llm-android/releases/tag/v2.1.0",
+  "publishedAt": "2026-12-04T09:00:00Z",
+  "changelog": [
+    "The prompt box now grows as you type, up to 200px, then scrolls with the caret in view. + and Send stay pinned to the bottom corners",
+    "New Flash category: instant, low-latency models (Gemini 2.5 Flash, GPT-4.1 Mini/Nano, Claude 3.5 Haiku, Llama 4 Scout, Qwen 3 Flash, DeepSeek V3 Fast and on-device SmolLM2 / Qwen3 0.6B). The model switcher has five tabs and /admin can assign any model to Flash",
+    "A livelier startup screen: time-of-day greeting, a one-tap Auto / Flash / Flagship / Local switch, four compact starters and a Continue chip for your last chat",
+    "Follow-up suggestion pills appear under finished replies; table headers and cell borders are clearer in light and dark; ivory and obsidian surfaces",
+    "Fixed: choosing a keyless cloud model no longer bounces you back to Local with an 'Apex API is locked' message"
+  ]
+}
