@@ -1,6 +1,7 @@
 "use client";
 
 import { REPO } from "./site";
+import { assetUrl } from "./paths";
 import { OWNER_LOGIN, VAULT_PATH, open as openEnvelope, seal as sealEnvelope, type VaultFile } from "./vault";
 
 /**
@@ -78,10 +79,23 @@ export async function loadVault(token: string): Promise<{ vault: VaultFile; sha:
     const j = (await r.json()) as { content: string; sha: string };
     return { vault: JSON.parse(b64decode(j.content)) as VaultFile, sha: j.sha };
   }
-  // API rate-limited (anonymous): the public raw file is identical; the sha is fetched lazily at publish time.
-  const raw = await fetch(`https://raw.githubusercontent.com/${REPO}/main/${VAULT_PATH}?t=${Date.now()}`, { cache: "no-store" });
-  if (!raw.ok) throw new Error(`Couldn't load the vault (${raw.status}).`);
-  return { vault: (await raw.json()) as VaultFile, sha: "" };
+  // API rate-limited (anonymous) or the file isn't committed to main (public source release): try the public raw file,
+  // then the copy served by the deployed site itself (injected at build time). The sha is fetched lazily at publish time.
+  const sources = [`https://raw.githubusercontent.com/${REPO}/main/${VAULT_PATH}?t=${Date.now()}`, `${assetUrl("config/apex-vault.json")}?t=${Date.now()}`];
+  let status = 0;
+  for (const u of sources) {
+    try {
+      const raw = await fetch(u, { cache: "no-store" });
+      if (!raw.ok) {
+        status = status || raw.status;
+        continue;
+      }
+      return { vault: (await raw.json()) as VaultFile, sha: "" };
+    } catch {
+      /* try the next source */
+    }
+  }
+  throw new Error(`Couldn't load the vault (${status || "network"}).`);
 }
 
 export async function publishVault(token: string, vault: VaultFile, sha: string, message: string): Promise<{ sha: string; commitUrl: string }> {
@@ -108,3 +122,4 @@ export async function publishJsonFile(token: string, path: string, data: unknown
   const j = (await r.json()) as { content: { sha: string }; commit: { html_url: string } };
   return { sha: j.content.sha, commitUrl: j.commit.html_url };
 }
+
